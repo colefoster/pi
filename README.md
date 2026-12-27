@@ -25,12 +25,18 @@ in two files.
 
 ## One-time setup
 
-**Log pi into your ChatGPT subscription** (device-code, works over SSH). Your shell aliases
-`pi` to `pnpm install`, and `pnpm exec pi` trips pnpm's dep-check — so call the binary directly:
+You need Node 22.19+ and [pnpm](https://pnpm.io/installation).
 
 ```bash
-cd path/to/pi
-./node_modules/.bin/pi          # launches pi's TUI
+git clone https://github.com/colefoster/pi.git
+cd pi
+pnpm install
+```
+
+**Log pi into your ChatGPT subscription** (device-code, works over SSH):
+
+```bash
+./harness/node_modules/.bin/pi  # launches pi's TUI
 # then inside pi:  type  /login  → pick "ChatGPT Plus/Pro (Codex)"  → follow the code flow
 # quit pi once it says you're logged in
 ```
@@ -59,9 +65,6 @@ One pnpm workspace, split by concern:
 (gitignored runtime state).
 
 ## Run
-
-Your global pnpm config is hardened (supply-chain policy) and its pre-run check hard-fails on
-two transitive ignored-build deps, so **don't use `pnpm dev`** — run node directly.
 
 **Harness** (required):
 
